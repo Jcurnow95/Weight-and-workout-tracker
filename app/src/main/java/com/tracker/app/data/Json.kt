@@ -55,7 +55,7 @@ object Json {
                 a.put(o)
             }
         })
-        val s = JSONObject().put("calorieMargin", d.settings.calorieMargin).put("breakfastName", d.settings.breakfastName)
+        val s = JSONObject().put("calorieMargin", d.settings.calorieMargin).put("breakfastName", d.settings.breakfastName).put("theme", d.settings.theme)
         d.settings.startDate?.let { s.put("startDate", it.toString()) }
         d.settings.startWeight?.let { s.put("startWeight", it) }
         d.settings.goalWeight?.let { s.put("goalWeight", it) }
@@ -104,7 +104,8 @@ object Json {
             startWeight = if (s.has("startWeight")) s.getDouble("startWeight") else null,
             goalWeight = if (s.has("goalWeight")) s.getDouble("goalWeight") else null,
             calorieMargin = s.optInt("calorieMargin", 50),
-            breakfastName = s.optString("breakfastName", "Protein shake")
+            breakfastName = s.optString("breakfastName", "Protein shake"),
+            theme = s.optString("theme", "Forest")
         )
         return AppData(weights, meals, plan, workouts, settings)
     }

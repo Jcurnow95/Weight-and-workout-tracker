@@ -55,7 +55,8 @@ data class Settings(
     val startWeight: Double? = null,
     val goalWeight: Double? = null,
     val calorieMargin: Int = 50,
-    val breakfastName: String = "Protein shake"
+    val breakfastName: String = "Protein shake",
+    val theme: String = "Forest"
 )
 
 data class AppData(

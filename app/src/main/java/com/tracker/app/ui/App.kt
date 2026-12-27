@@ -1,6 +1,12 @@
 package com.tracker.app.ui
 
+import android.graphics.Color as AndroidColor
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -37,10 +43,24 @@ fun TrackerApp() {
         onBackground = Ink,
         surface = White,
         onSurface = Ink,
+        surfaceContainerLowest = White,
+        surfaceContainerLow = White,
+        surfaceContainer = White,
+        surfaceContainerHigh = White,
+        surfaceContainerHighest = Soft,
         surfaceVariant = Soft,
         onSurfaceVariant = Muted,
         outline = Line
     )
+
+    // Status and navigation bar icons need to be light on a dark theme and dark on a light one.
+    val dark = Palettes.current.dark
+    val activity = LocalContext.current as? ComponentActivity
+    LaunchedEffect(dark) {
+        val style = if (dark) SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+        else SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+        activity?.enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+    }
 
     MaterialTheme(colorScheme = colors) {
         BackHandler(enabled = showSettings || tab != 0) {

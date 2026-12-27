@@ -197,6 +197,9 @@ private fun WeightChart(points: List<WeightEntry>) {
     val first = points.first().date
     val days = ChronoUnit.DAYS.between(first, points.last().date).coerceAtLeast(1)
     val steps = 3
+    val lineColor = Green
+    val gridColor = Soft
+    val ringColor = White
     Row(Modifier.fillMaxWidth().height(170.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(Modifier.height(170.dp), verticalArrangement = Arrangement.SpaceBetween) {
             for (i in 0..steps) {
@@ -208,18 +211,18 @@ private fun WeightChart(points: List<WeightEntry>) {
             val h = size.height
             for (i in 0..steps) {
                 val y = h * i / steps
-                drawLine(Color(0xFFE6EAE6), Offset(0f, y), Offset(w, y), strokeWidth = 1.dp.toPx())
+                drawLine(gridColor, Offset(0f, y), Offset(w, y), strokeWidth = 1.dp.toPx())
             }
             val pad = 6.dp.toPx()
             fun x(p: WeightEntry) = pad + (w - 2 * pad) * ChronoUnit.DAYS.between(first, p.date).toFloat() / days.toFloat()
             fun y(p: WeightEntry) = (h * (hi - p.lb) / span).toFloat()
             val path = Path()
             points.forEachIndexed { i, p -> if (i == 0) path.moveTo(x(p), y(p)) else path.lineTo(x(p), y(p)) }
-            drawPath(path, Color(0xFF0F6B4F), style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-            for (p in points) drawCircle(Color(0xFF0F6B4F), radius = 3.dp.toPx(), center = Offset(x(p), y(p)))
+            drawPath(path, lineColor, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            for (p in points) drawCircle(lineColor, radius = 3.dp.toPx(), center = Offset(x(p), y(p)))
             val last = points.last()
-            drawCircle(Color.White, radius = 6.5.dp.toPx(), center = Offset(x(last), y(last)))
-            drawCircle(Color(0xFF0F6B4F), radius = 5.dp.toPx(), center = Offset(x(last), y(last)))
+            drawCircle(ringColor, radius = 6.5.dp.toPx(), center = Offset(x(last), y(last)))
+            drawCircle(lineColor, radius = 5.dp.toPx(), center = Offset(x(last), y(last)))
         }
     }
 }

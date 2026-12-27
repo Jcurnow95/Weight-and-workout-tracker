@@ -2,7 +2,19 @@ package com.tracker.app.ui
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -161,6 +173,39 @@ fun SettingsScreen(onClose: () -> Unit) {
                         )
                     }
                     message = "Settings saved."
+                }
+            }
+        }
+
+        Panel {
+            Label("Color theme")
+            val chosen = Palettes.current.name
+            for (p in Palettes.all) {
+                val on = p.name == chosen
+                Surface(
+                    onClick = { Repo.update { d -> d.copy(settings = d.settings.copy(theme = p.name)) } },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    color = White,
+                    contentColor = Ink,
+                    border = BorderStroke(if (on) 2.dp else 1.5.dp, if (on) Green else Line)
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        for (c in listOf(p.ground, p.accent, p.ink)) {
+                            Box(Modifier.size(26.dp).clip(CircleShape).background(c).border(1.dp, Line, CircleShape))
+                        }
+                        Text(
+                            p.name + if (p.dark) " (dark)" else "",
+                            Modifier.weight(1f).padding(start = 6.dp),
+                            fontSize = 15.sp,
+                            fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal
+                        )
+                        if (on) Text("Selected", color = Green, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
         }

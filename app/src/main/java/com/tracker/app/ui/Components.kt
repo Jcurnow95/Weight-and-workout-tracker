@@ -33,17 +33,19 @@ import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-val Ground = Color(0xFFF4F6F3)
-val Ink = Color(0xFF16201B)
-val Muted = Color(0xFF55615A)
-val Green = Color(0xFF0F6B4F)
-val Line = Color(0xFFC9D1CB)
-val Soft = Color(0xFFE6EAE6)
-val Mint = Color(0xFF9FD8C2)
-val PaleText = Color(0xFFD5DDD8)
-val PaleGreen = Color(0xFFD3EDE3)
-val DarkGreen = Color(0xFF0A4A37)
-val White = Color(0xFFFFFFFF)
+// These names date from the first (green) theme. They now follow the theme chosen in Settings:
+// "Green" is the accent color and "White" is the card surface, whatever the theme.
+val Ground: Color get() = Palettes.current.ground
+val Ink: Color get() = Palettes.current.ink
+val Muted: Color get() = Palettes.current.muted
+val Green: Color get() = Palettes.current.accent
+val Line: Color get() = Palettes.current.line
+val Soft: Color get() = Palettes.current.soft
+val Mint: Color get() = Palettes.current.onInkAccent
+val PaleText: Color get() = Palettes.current.onInkText
+val PaleGreen: Color get() = Palettes.current.tint
+val DarkGreen: Color get() = Palettes.current.onTint
+val White: Color get() = Palettes.current.card
 
 private val longDate: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, MMM d")
 private val shortDate: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE, MMM d")
